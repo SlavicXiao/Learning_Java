@@ -1,0 +1,25 @@
+package packagePackage;
+
+import java.util.List;
+
+public class Task {
+    private String task;
+    private String state;
+
+    public Task(String task, String state) {
+        this.task = task;
+        this.state = state;
+    }
+
+    public void setTask(String task) {
+        this.task = task;
+    }
+
+    public void setState(String state) {
+        this.state = state;
+    }
+
+    public void Print() {
+        IO.println(task + " " + state);
+    }
+}
