@@ -19,6 +19,14 @@ public class Task {
         this.state = state;
     }
 
+    public String getTask() {
+        return task;
+    }
+
+    public String getState() {
+        return state;
+    }
+
     public void Print() {
         IO.println(task + " " + state);
     }

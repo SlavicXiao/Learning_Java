@@ -11,8 +11,9 @@ public class Menu
         IO.println("(0 to quit)Choose action: ");
         IO.println("1. View");
         IO.println("2. Add");
-        IO.println("3. Update");
-        IO.println("4. Delete");
+        IO.println("3. Edit");
+        IO.println("4. Update");
+        IO.println("5. Delete");
 
         IO.println();
     }
@@ -35,9 +36,12 @@ public class Menu
                     tasks.Add();
                     break;
                 case 3:
-                    //to do
+                    tasks.Edit();
                     break;
                 case 4:
+                    tasks.Update();
+                    break;
+                case 5:
                     tasks.Delete();
                     break;
             }

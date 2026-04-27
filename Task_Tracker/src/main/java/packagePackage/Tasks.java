@@ -50,14 +50,36 @@ public class Tasks
         Menu.Print();
     }
 
-    public void Edit(int i)
+    public void Edit()
     {
+        Output();
+        IO.println("Select a task to edit: ");
+        int i = Integer.parseInt(IO.readln()) - 1;
+
+        IO.print("Task name: ");
         String taskStr = IO.readln();
-        String state = IO.readln();
+        String state =  tasks.get(i).getState();
 
         Task task = new Task(taskStr, state);
 
         tasks.set(i, task);
+        Menu.Print();
+    }
+
+    public void Update()
+    {
+        Output();
+        IO.println("Select a task to update: ");
+        int i = Integer.parseInt(IO.readln()) - 1;
+
+        IO.print("Status: ");
+        String state = IO.readln();
+        String taskStr = tasks .get(i).getTask();
+
+        Task task = new Task(taskStr, state);
+
+        tasks.set(i, task);
+        Menu.Print();
     }
 
     public void Output()
