@@ -10,6 +10,7 @@ public class Tasks
 
     public void Add()
     {
+        IO.println("\033[2J\033[1;1H");
         IO.println("Add Tasks(type 0 as task to exit)");
 
         String taskStr = " ";
@@ -34,56 +35,75 @@ public class Tasks
 
     public void Delete()
     {
-        IO.println("Select Task to delete.(0 to Exit)");
-        Output();
-        int i  = 1;
-        while(i != 0)
+        int i ;
+        do
         {
-            IO.print("Task number: ");
+            IO.println("\033[2J\033[1;1H");
+            IO.println("Select Task to delete.(0 to Exit)");
+            Output();
+
+            IO.print("Task number to delete: ");
             i = Integer.parseInt(IO.readln()) - 1;
-            if(i==-1) break;
-            else
-            {
-                tasks.remove(i);
-            }
-        }
+            if(i == -1) break;
+
+            tasks.remove(i);
+
+        }while(i != -1);
+
         Menu.Print();
     }
 
     public void Edit()
     {
-        Output();
-        IO.println("Select a task to edit: ");
-        int i = Integer.parseInt(IO.readln()) - 1;
+        int i;
 
-        IO.print("Task name: ");
-        String taskStr = IO.readln();
-        String state =  tasks.get(i).getState();
+        do
+        {
+            IO.println("\033[2J\033[1;1H");
+            Output();
 
-        Task task = new Task(taskStr, state);
+            IO.println("Select a task to edit: ");
+            i = Integer.parseInt(IO.readln()) - 1;
+            if(i ==-1) break;
 
-        tasks.set(i, task);
-        Menu.Print();
-    }
+            IO.print("Task name: ");
+            String taskStr = IO.readln();
+            String state = tasks.get(i).getState();
+
+            Task task = new Task(taskStr, state);
+
+            tasks.set(i, task);
+             } while(i != -1);
+
+            Menu.Print();
+        }
 
     public void Update()
     {
-        Output();
-        IO.println("Select a task to update: ");
-        int i = Integer.parseInt(IO.readln()) - 1;
+        int i;
+        do
+        {
+            IO.println("\033[2J\033[1;1H");
+            Output();
+            IO.println("(0 to exit) Select a task to update: ");
+            i = Integer.parseInt(IO.readln()) - 1;
+            if(i == -1) break;
 
-        IO.print("Status: ");
-        String state = IO.readln();
-        String taskStr = tasks .get(i).getTask();
+            IO.print("Status: ");
+            String state = IO.readln();
+            String taskStr = tasks .get(i).getTask();
 
-        Task task = new Task(taskStr, state);
+            Task task = new Task(taskStr, state);
 
-        tasks.set(i, task);
+            tasks.set(i, task);
+        } while(i != -1);
+
         Menu.Print();
     }
 
     public void Output()
     {
+        IO.println("\033[2J\033[1;1H");
         IO.println("Your Tasks: ");
         int i = 1;
         for(Task t : tasks)
@@ -96,7 +116,7 @@ public class Tasks
 
     public void Save()
     {
-
+        
     }
 
     public void Load()

@@ -6,7 +6,7 @@ public class Menu
 
     static void  Print()
     {
-        IO.println();
+        IO.println("\033[2J\033[1;1H");
 
         IO.println("(0 to quit)Choose action: ");
         IO.println("1. View");
@@ -30,6 +30,9 @@ public class Menu
             {
                 case 1:
                     tasks.Output();
+                    IO.println("Type anything to exit. ");
+                    IO.readln();
+
                     Menu.Print();
                     break;
                 case 2:
