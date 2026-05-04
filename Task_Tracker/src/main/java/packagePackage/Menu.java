@@ -37,15 +37,19 @@ public class Menu
                     break;
                 case 2:
                     tasks.Add();
+                    tasks.Save();
                     break;
                 case 3:
                     tasks.Edit();
+                    tasks.Save();
                     break;
                 case 4:
                     tasks.Update();
+                    tasks.Save();
                     break;
                 case 5:
                     tasks.Delete();
+                    tasks.Save();
                     break;
             }
 

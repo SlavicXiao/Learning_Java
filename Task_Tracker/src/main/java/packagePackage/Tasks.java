@@ -1,8 +1,12 @@
 package packagePackage;
 
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.List;
 import java.util.ArrayList;
-import java.util.Objects;
+import java.util.Scanner;
+import org.json.JSONObject;
 
 public class Tasks
 {
@@ -116,11 +120,26 @@ public class Tasks
 
     public void Save()
     {
-        
+        try{
+            FileWriter fw = new FileWriter("tasks.json");
+            JSONObject json = new JSONObject();
+
+            for (Task task : tasks) {
+                json.put("Task", task.getTask());
+                json.put("Status", task.getState());
+
+                fw.write(json.toString(4));
+            }
+            fw.close();
+        }
+        catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public void Load()
     {
+
 
     }
 }
