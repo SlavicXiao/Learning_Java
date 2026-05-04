@@ -1,5 +1,7 @@
 package packagePackage;
 
+import java.io.IOException;
+
 public class Menu
 {
     Tasks tasks = new Tasks();
@@ -18,41 +20,45 @@ public class Menu
         IO.println();
     }
 
-    void Input()
-    {
-        int n;
-
-        do
+    void Input() throws IOException {
+        int n = 1;
+        tasks.Load();
+        while(n != 0)
         {
-            n = Integer.parseInt (IO.readln());
-
-            switch (n)
+            try
             {
-                case 1:
-                    tasks.Output();
-                    IO.println("Type anything to exit. ");
-                    IO.readln();
+                n = Integer.parseInt (IO.readln());
 
-                    Menu.Print();
-                    break;
-                case 2:
-                    tasks.Add();
-                    tasks.Save();
-                    break;
-                case 3:
-                    tasks.Edit();
-                    tasks.Save();
-                    break;
-                case 4:
-                    tasks.Update();
-                    tasks.Save();
-                    break;
-                case 5:
-                    tasks.Delete();
-                    tasks.Save();
-                    break;
+                switch (n)
+                {
+                    case 1:
+                        tasks.Output();
+                        IO.println("Type anything to exit. ");
+                        tasks.Load();
+                        IO.readln();
+                        Menu.Print();
+                        break;
+                    case 2:
+                        tasks.Add();
+                        tasks.Save();
+                        break;
+                    case 3:
+                        tasks.Edit();
+                        tasks.Save();
+                        break;
+                    case 4:
+                        tasks.Update();
+                        tasks.Save();
+                        break;
+                    case 5:
+                        tasks.Delete();
+                        tasks.Save();
+                        break;
+                }
             }
-
-        } while(n != 0);
+            catch(Exception ex)
+            {
+            }
+        }
     }
 }

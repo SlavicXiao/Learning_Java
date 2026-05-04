@@ -1,7 +1,7 @@
-{
-    "Status": "todo",
-    "Task": "Cry"
-}{
-    "Status": "done",
-    "Task": "Paint"
-}
+[ {
+  "task" : "Code",
+  "state" : "Todo"
+}, {
+  "task" : "Paint",
+  "state" : "done"
+} ]

@@ -1,7 +1,5 @@
 package packagePackage;
 
-import java.util.List;
-
 public class Task {
     private String task;
     private String state;
@@ -9,6 +7,9 @@ public class Task {
     public Task(String task, String state) {
         this.task = task;
         this.state = state;
+    }
+
+    public Task() {
     }
 
     public void setTask(String task) {
